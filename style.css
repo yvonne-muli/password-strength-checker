@@ -1,0 +1,32 @@
+.form-container {
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 20px;
+    background-color: purple;
+    border-radius: 12px;
+}
+
+body {
+    padding: 20px;
+    background-color: pink;
+}
+
+input {
+    padding: 10px;
+    border: 1px solid #ccc;
+
+}
+
+#checkBtn {
+    padding: 8px;
+    background-color: white;
+    cursor: pointer;
+}
+
+.weak {
+    color: red;
+}
+.strong {
+    color: white;
+}
+}
