@@ -1,27 +1,40 @@
-const passwordInput=document.getElementById("passwordInput");
-const checkBtn=document.getElementById("checkBtn");
-const result=document.getElementById("result");
-
-function checkPassword() {
-const password=passwordInput.value;
-
- if( password.length < 6) {
-        result.textContent="weak password";
-        result.className="weak";
+class passwordChecker {
+    constructor() {
+       
+        this.passwordInput = document.getElementById("passwordInput"); 
+        this.checkBtn = document.getElementById("checkBtn");
+        this.result = document.getElementById("result");
     }
-    else {
-   result.textContent="password submitted!";
-   result.className="strong";
-   passwordInput.value="";
-    }
+     checkPassword() {
+            const password = this.passwordInput.value;
+
+            if (password.length < 6) {
+                this.result.textContent = "weak password";
+                this.result.className = "weak";
+            } else {
+                this.result.textContent = "password submitted!";
+                this.result.className = "strong";
+                this.passwordInput.value = "";
+            }
+            
+            }
 }
 
-    checkBtn.addEventListener("click", function() {
-        checkPassword();
-    });
+const checker = new passwordChecker();
 
-    passwordInput.addEventListener("keydown", function(event) {
-        if(event.key==="Enter") {
-            checkPassword();
-  }
-  });
+checker.checkBtn.addEventListener("click",function() {
+    checker.checkPassword();
+})
+
+
+checker.passwordInput.addEventListener("keydown",function(event) {
+    if (event.key === "Enter") {
+        checker.checkPassword();
+
+    }
+});
+
+
+
+
+
